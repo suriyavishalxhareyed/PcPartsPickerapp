@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.pcpartspickercc">
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PcPartsPickercc">
+        >
+
+        <!-- Launcher / start screen -->
+        <activity
+            android:name=".login.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Common screens in same package -->
+        <activity android:name=".cart.PaymentActivity" />
+        <activity android:name=".otherparts.ChooseSourceActivity" />
+        <activity android:name=".mainparts.PartsMenuActivity" />
+        <activity android:name=".cart.CartActivity" />
+        <activity android:name=".login.DashBoardActivity"/>
+
+
+        <!-- Components -->
+
+
+        <!-- Main components -->
+        <activity android:name=".mainparts.parts.Cpusview" />
+        <activity android:name=".mainparts.parts.Gpusview" />
+        <activity android:name=".mainparts.parts.Ramsview" />
+        <activity android:name=".mainparts.parts.Ssdsview" />
+        <activity android:name=".mainparts.parts.Mbsview" />
+
+        <!-- Other components screens (also under .parts in your screenshot) -->
+        <activity android:name=".otherparts.ComponentListActivity" />
+        <activity android:name=".otherparts.ComponentVariantsActivity" />
+
+    </application>
+
+</manifest>
+

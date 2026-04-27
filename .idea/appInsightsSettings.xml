@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.suriya.pcpartspickerapp" />
+                  <option name="mobileSdkAppId" value="1:476371414114:android:a154b104bf9c2fec2e353b" />
+                  <option name="projectId" value="pcpartspickerapp-ff228" />
+                  <option name="projectNumber" value="476371414114" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

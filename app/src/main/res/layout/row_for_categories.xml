@@ -7,7 +7,7 @@
     android:padding="16dp"
     android:layout_margin="8dp"
     android:elevation="4dp"
-    android:background="@color/teal_700">
+>
 
 
     <TextView

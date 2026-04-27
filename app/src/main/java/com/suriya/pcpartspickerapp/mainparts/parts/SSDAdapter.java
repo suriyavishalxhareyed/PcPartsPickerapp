@@ -1,0 +1,139 @@
+package com.suriya.pcpartspickerapp.mainparts.parts;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.TextView;
+
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.suriya.pcpartspickerapp.R;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+public class SSDAdapter extends RecyclerView.Adapter<SSDAdapter.MyViewHolder> {
+
+    private ArrayList<String> originalList;
+    private ArrayList<String> originalListPrices;
+    private ArrayList<String> filteredList;
+    private ArrayList<String> filteredListPrices;
+    private HashMap<String, Integer> selectedMap = new HashMap<>();
+
+    public SSDAdapter(ArrayList<String> names, ArrayList<String> prices) {
+        this.originalList = names;
+        this.filteredList = new ArrayList<>(names);
+        this.originalListPrices = prices;
+        this.filteredListPrices = new ArrayList<>(prices);
+    }
+
+    @Override
+    public MyViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.row_for_gpu, parent, false); // Reusing GPU row layout
+        return new MyViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(MyViewHolder holder, int position) {
+        String name = filteredList.get(position);
+        String price = filteredListPrices.get(position);
+
+        holder.txtItemname.setText(name);
+        holder.txtviewprice.setText("₹ " + price);
+
+        int currentQty = selectedMap.containsKey(name) ? selectedMap.get(name) : 0;
+        holder.txtviewquantity.setText(String.valueOf(currentQty));
+        boolean checked = currentQty > 0;
+        holder.checkBox.setChecked(checked);
+        holder.btnPlus.setEnabled(checked);
+        holder.btnMinus.setEnabled(checked);
+
+        holder.checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                selectedMap.put(name, 1);
+                holder.txtviewquantity.setText("1");
+                holder.btnPlus.setEnabled(true);
+                holder.btnMinus.setEnabled(true);
+            } else {
+                selectedMap.remove(name);
+                holder.txtviewquantity.setText("0");
+                holder.btnPlus.setEnabled(false);
+                holder.btnMinus.setEnabled(false);
+            }
+        });
+
+        holder.btnPlus.setOnClickListener(v -> {
+            if (!holder.btnPlus.isEnabled()) return;
+            int q = selectedMap.containsKey(name) ? selectedMap.get(name) : 0;
+            q++;
+            selectedMap.put(name, q);
+            holder.txtviewquantity.setText(String.valueOf(q));
+        });
+
+        holder.btnMinus.setOnClickListener(v -> {
+            if (!holder.btnMinus.isEnabled()) return;
+            int q = selectedMap.containsKey(name) ? selectedMap.get(name) : 0;
+            if (q > 1) {
+                q--;
+                selectedMap.put(name, q);
+                holder.txtviewquantity.setText(String.valueOf(q));
+            } else {
+                selectedMap.remove(name);
+                holder.txtviewquantity.setText("0");
+                holder.checkBox.setChecked(false);
+                holder.btnPlus.setEnabled(false);
+                holder.btnMinus.setEnabled(false);
+            }
+        });
+    }
+
+    public HashMap<String, Integer> getSelectedMap() {
+        return selectedMap;
+    }
+
+    @Override
+    public int getItemCount() {
+        return filteredList.size();
+    }
+
+    static class MyViewHolder extends RecyclerView.ViewHolder {
+        TextView txtItemname;
+        TextView txtviewprice;
+        TextView txtviewquantity;
+        CheckBox checkBox;
+        Button btnPlus;
+        Button btnMinus;
+        public MyViewHolder(View itemView) {
+            super(itemView);
+            txtItemname = itemView.findViewById(R.id.txtItemName);
+            txtviewprice = itemView.findViewById(R.id.txtPrice);
+            txtviewquantity = itemView.findViewById(R.id.txtQuantity);
+            checkBox = itemView.findViewById(R.id.checkBox);
+            btnPlus = itemView.findViewById(R.id.btnPlus);
+            btnMinus = itemView.findViewById(R.id.btnMinus);
+        }
+    }
+
+    public void filter(String text) {
+        filteredList.clear();
+        filteredListPrices.clear();
+        if (text.isEmpty()) {
+            filteredList.addAll(originalList);
+            filteredListPrices.addAll(originalListPrices);
+        } else {
+            text = text.toLowerCase();
+            for (int i = 0; i < originalList.size(); i++) {
+                String name = originalList.get(i);
+                String price = originalListPrices.get(i);
+                if (name.toLowerCase().contains(text)) {
+                    filteredList.add(name);
+                    filteredListPrices.add(price);
+                }
+            }
+        }
+        notifyDataSetChanged();
+    }
+}
